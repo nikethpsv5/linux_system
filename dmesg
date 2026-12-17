@@ -4,3 +4,6 @@ Display error messages------------------------sudo dmesg --level=err
 Display warning messages-----------------------sudo dmesg --level=warn
 Display the latest 20 message------------------sudo dmesg | tail -20
 Search for hardware errors--------------------sudo dmesg | grep -iE "error|fail|timeout"
+
+Hi team -for PSV engineer job realetd crack the interview purpose lsusb(linux system command) related tutorial video 
+link please suggest here (video contatent and duration short and simple)
