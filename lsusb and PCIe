@@ -8,8 +8,19 @@ lsusb -s 1:1
 lsusb -s 2:1
 
 lsusb -t –---------- USB topology.
- ...............................................................
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+Question: Your USB device is connected to the Linux system, but it is not detected. How will you debug it?
+
+Suggested answer:
+1. Run lsusb to check whether Linux detects the device.
+2. Run lsusb -t to check USB topology and driver information.
+3. Run dmesg | grep -i usb to inspect kernel messages.
+4. Check USB device Vendor ID and Product ID.
+5. Investigate USB enumeration, power, connection and driver issues.
+
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
  lspci ------------------ show all pci device 
+
  ubuntu@ip-172-31-36-133:/$ lspci
 [00:00.0 Host bridge: Intel Corporation 440FX - 82441FX PMC [Natoma]
 00:01.0 ISA bridge: Intel Corporation 82371SB PIIX3 ISA [Natoma/Triton II]
@@ -22,6 +33,7 @@ ubuntu@ip-172-31-36-133:/$]
 lspci -v ----------------- varbose details 
 
 lspci -k ----- kernal details
+
 >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
 Real time cmd 
 
@@ -29,7 +41,6 @@ lspci | grep -i vga  // identify your graphics card
 
 lspci | grep -i ethernet  // find network adapters
 lspci | grep -i network
-
 lsusb -v 2>/dev/null | grep -i "idVendor\|idProduct"  // check USB devices with details
 
 lspci -k | grep -A 3 -i "network" //see which driver is used for a device
