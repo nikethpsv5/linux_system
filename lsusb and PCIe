@@ -1,0 +1,25 @@
+lsusb ---------- USB device detection.
+BUS 001 Device 001: Id 1dfhn34 Linnux foundation 2.0 root hub 
+[ displaying bus info /device id / usb messgae ]
+
+lsusb -v --------- verbose details 
+
+lsusb -s 1:1
+lsusb -s 2:1
+
+lsusb -t –---------- USB topology.
+ ...............................................................
+ lspci ------------------ show all pci device 
+ ubuntu@ip-172-31-36-133:/$ lspci
+[00:00.0 Host bridge: Intel Corporation 440FX - 82441FX PMC [Natoma]
+00:01.0 ISA bridge: Intel Corporation 82371SB PIIX3 ISA [Natoma/Triton II]
+00:01.3 Non-VGA unclassified device: Intel Corporation 82371AB/EB/MB PIIX4 ACPI (rev 08)
+00:03.0 VGA compatible controller: Amazon.com, Inc. Device 1111
+00:04.0 Non-Volatile memory controller: Amazon.com, Inc. NVMe EBS Controller
+00:05.0 Ethernet controller: Amazon.com, Inc. Elastic Network Adapter (ENA)
+ubuntu@ip-172-31-36-133:/$]
+
+lspci -v ----------------- varbose details 
+
+lspci -k ----- kernal details
+
