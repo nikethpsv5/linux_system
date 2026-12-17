@@ -1,0 +1,6 @@
+Display all kernel messages	------------------sudo dmesg
+Display informational messages----------------sudo dmesg --level=info
+Display error messages------------------------sudo dmesg --level=err
+Display warning messages-----------------------sudo dmesg --level=warn
+Display the latest 20 message------------------sudo dmesg | tail -20
+Search for hardware errors--------------------sudo dmesg | grep -iE "error|fail|timeout"
