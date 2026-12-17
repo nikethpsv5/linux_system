@@ -22,4 +22,42 @@ ubuntu@ip-172-31-36-133:/$]
 lspci -v ----------------- varbose details 
 
 lspci -k ----- kernal details
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+Real time cmd 
+
+lspci | grep -i vga  // identify your graphics card
+
+lspci | grep -i ethernet  // find network adapters
+lspci | grep -i network
+
+lsusb -v 2>/dev/null | grep -i "idVendor\|idProduct"  // check USB devices with details
+
+lspci -k | grep -A 3 -i "network" //see which driver is used for a device
+
+lsusb -t | grep -i " mass storage" //list usb storage devices
+
+inxi -F  or sudo lshw -short // more hardware info 
+
+
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+ubuntu@ip-172-31-36-133:/$ lspci | grep -i vga
+00:01.3 Non-VGA unclassified device: Intel Corporation 82371AB/EB/MB PIIX4 ACPI (rev 08)
+00:03.0 VGA compatible controller: Amazon.com, Inc. Device 1111
+
+ubuntu@ip-172-31-36-133:/$ lspci | grep -i ethernet
+00:05.0 Ethernet controller: Amazon.com, Inc. Elastic Network Adapter (ENA)
+ubuntu@ip-172-31-36-133:/$ lsusb -v 2>/dev/null | grep -i "idVendor\|idProduct"
+
+ubuntu@ip-172-31-36-133:/$ lspci -k | grep -A 3 -i "network"
+00:05.0 Ethernet controller: Amazon.com, Inc. Elastic Network Adapter (ENA)
+        Kernel driver in use: ena
+        Kernel modules: ena
+
+ubuntu@ip-172-31-36-133:/$ lspci -k | grep -A 3 -i "ethernet"
+00:05.0 Ethernet controller: Amazon.com, Inc. Elastic Network Adapter (ENA)
+        Kernel driver in use: ena
+        Kernel modules: ena
+ubuntu@ip-172-31-36-133:/$ lsusb -t | grep -i " mass storage"
+
 
