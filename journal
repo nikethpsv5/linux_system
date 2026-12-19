@@ -1,0 +1,47 @@
+Command	Purpose
+journalctl	View system logs
+journalctl -b	View current boot logs
+journalctl -b -1	View previous boot logs
+journalctl -p err	Show error-level logs
+journalctl -f	Monitor live logs
+journalctl -u ssh	View SSH service logs
+journalctl --since today	View today's logs
+journalctl -k	View kernel logs
+
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+journalctl  --it is logging system included with systemd
+
+journalctl -r
+
+journalctl --since "today"
+
+journalctl --since "-1hr"
+
+
+journalctl -u ssh.service
+
+
+journalctl -p err
+journalctl -p warning
+
+journalctl -p err..info
+
+journalctl -o json
+
+journalctl -o cat
+
+journalctl -k
+
+journalctl _COMM=sshd
+
+journalctl _PID=1234
+
+journalctl --disk-usage
+
+vd link
+https://www.youtube.com/watch?v=1xX6D5goY0c&utm_source=chatgpt.com
+https://apexapps.oracle.com/pls/apex/f?p=44785:24:102038430633557::NO:RP,24:P24_CONTENT_ID,P24_PREV_PAGE:30082,2&utm_source=chatgpt.com
+https://www.youtube.com/watch?v=0dG3vUYt7Uk&utm_source=chatgpt.com
+
+
+
