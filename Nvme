@@ -1,0 +1,46 @@
+
+
+3. Practical PSV debugging scenarios
+Scenario 1: NVMe SSD not detected
+
+Execute:
+lspci -nn
+lsblk
+sudo nvme list
+dmesg | grep -i nvme
+
+
+Expected investigation:
+- PCIe device detection
+- NVMe driver initialization
+- Controller detection
+- Namespace availability
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+- Scenario 2: NVMe SSD health issue
+Execute:
+sudo nvme smart-log /dev/nvme0
+sudo nvme error-log /dev/nvme0
+
+
+Investigate:
+- Critical warning
+- Temperature
+- Media errors
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+- Error log entries
+  
+  Scenario 3: NVMe controller initialization failure
+Execute:
+dmesg -T | grep -i nvme
+journalctl -k | grep -i nvme
+lspci -vv
+
+
+Investigate:
+- PCIe link status
+- Controller initialization
+- Driver errors
+- Timeout messages
+>>>>>>>>>>>>>>>>>>>>
+
+- Error log entries
