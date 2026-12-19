@@ -1,2 +1,24 @@
 lsmod is important because it helps investigate Linux kernel drivers and hardware-related issues.
 
+Command	Purpose
+lsmod	List loaded kernel modules
+lsmod \| grep usb	Find USB-related loaded modules
+lsmod \| grep pci	Find PCI-related modules
+modinfo usbcore	Display module information
+modprobe <module>	Load a module
+sudo dmesg \| tail -30	Check recent kernel messages
+
+Interviewer: Your USB device is connected, but Linux is not detecting it. How will you debug?
+
+Expected answer:
+1. Check whether the USB device is detected using lsusb.
+2. Check loaded USB kernel modules using lsmod.
+3. Verify the required driver using modinfo.
+4. Check kernel logs using dmesg.
+5. Investigate missing driver or module-loading issues.
+
+vd link
+https://www.youtube.com/watch?v=R3k0UzUAjh0&utm_source=chatgpt.com
+https://www.youtube.com/watch?v=j0aTMyVfFqE&utm_source=chatgpt.com
+https://natokhd.com/video/linux-device-drivers-development-course-for-beginners/iSiyDHobXHA?utm_source=chatgpt.com
+
